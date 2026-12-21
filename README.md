@@ -2,6 +2,9 @@
 
 > 面向 BMC / OpenBMC 韌體工程師的 **NVIDIA Vera Rubin (VR NVL72 / NVL144)** 世代系統管理與開發知識整理。
 
+> [!WARNING]
+> 本筆記依公開資料整理，Vera Rubin 平台細節（NSM 封包格式、`nsmtool` 指令、Redfish 擴充路徑、DTS 位址等）可能與 NVIDIA NDA 文件或實際韌體版本不同，實作前請以官方規格與原始碼為準。
+
 ---
 
 ## 深入技術專題（Deep-Dive Guides）
@@ -54,7 +57,7 @@ NVIDIA **Vera Rubin** 是繼 Blackwell 之後的下一代機櫃級（Rack-Scale�
 | 元件 | 全名 / 角色 | 主要職責 |
 | :--- | :--- | :--- |
 | **BMC** | Baseboard Management Controller | 位於 Compute Tray / Switch Tray / BlueField-4 擴充 Tray 上，負責該 Tray 的開關機時序、感測器監控、韌體更新、Redfish API 與帶外管理（OOB）。 |
-| **HMC** | Hardware Management Controller | 負責管理 NVIDIA GPU / NVSwitch 模組（Baseboard）或作為機櫃層級管理聚合點；在 NVIDIA 參考架構中，BMC 常透過高速介面（如 USB/Ethernet 或 PCIe/MCTP）與 HMC/GPU 溝通。 |
+| **HMC** | HGX Management Controller | 在 NVIDIA HGX 架構中位於 GPU Baseboard 上，負責管理 GPU / NVSwitch（Rubin 世代實際拓撲依 NVIDIA 平台文件為準）；在 NVIDIA 參考架構中，BMC 常透過高速介面（如 USB/Ethernet 或 PCIe/MCTP）與 HMC/GPU 溝通。 |
 | **RMC / CMC** | Rack / Chassis Management Controller | 機櫃級總管，統籌所有 Compute Tray、Switch Tray、Power Shelf（電源櫃）與 CDU（冷卻液分配單元）的功耗分配、漏液保護與機櫃級 RAS。 |
 | **ERoT** | External Root of Trust | 硬體信任根晶片（如 NVIDIA 客製 RoT），負責驗證 BMC、BIOS/UEFI、GPU、NVSwitch 等韌體簽章與啟動鏈安全。 |
 | **CPLD / FPGA** | Complex Programmable Logic Device | 負責極低延遲的 Power Sequencing（上電時序）、熱插拔控制、GPIO 擴充、漏液緊急斷電（EPO）與硬體 Watchdog。 |
@@ -69,7 +72,7 @@ NVIDIA **Vera Rubin** 是繼 Blackwell 之後的下一代機櫃級（Rack-Scale�
 相比 Blackwell 世代大量使用的 AST2600（ARM Cortex-A7 雙核），Vera Rubin 世代廣泛導入 **ASPEED AST2700**（以及搭配的 AST2600/AST1700 I/O 擴充）：
 - **64-bit ARM 架構（Cortex-A35 四核）**，大幅提升 Redfish 併發查詢、遙測資料處理與加解密效能。
 - 支援更高頻寬的 **PCIe Gen4**、**USB 3.x / 2.0**、**DDR5** 記憶體，以及更豐富的 **I3C** 與 **I2C/SMBus** 控制器。
-- 內建更強的硬體安全引擎（Calipra / RoT 整合能力）。
+- 內建更強的硬體安全引擎（Caliptra / RoT 整合能力）。
 
 ### 3.2 必備硬體匯流排知識
 - **I2C / SMBus / PMBus**：傳統電壓/電流/溫度感測器、VR（Voltage Regulator）、EEPROM（FRU）、CPLD 溝通。需熟悉 I2C Mux/Switch（如 PCA9548）拓撲與 Bus Hang 恢復機制。
