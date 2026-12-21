@@ -4,6 +4,16 @@
 
 ---
 
+## 深入技術專題（Deep-Dive Guides）
+
+| 專題 | 內容涵蓋 |
+| :--- | :--- |
+| [01. MCTP / PLDM / NSM 封包流程與 OpenBMC 實作](docs/01-mctp-pldm-nsm-openbmc.md) | `AF_MCTP`、`mctpd`、`pldmd`、`nsmd` 架構、封包格式、PLDM FWUP 狀態機與除錯指令 |
+| [02. AST2700 DTS 撰寫與硬體 Bring-up 實戰](docs/02-ast2700-dts-bringup.md) | AST2600 vs AST2700 差異、64-bit `aspeed-g7.dtsi`、I2C/Mux/I3C/GPIO 範例與 EVT 檢查清單 |
+| [03. Redfish / `bmcweb` 開發實戰](docs/03-redfish-bmcweb-dev.md) | Per-Component `EnvironmentMetrics`、`bmcweb` 非同步 C++20 寫法、TelemetryService、`curl` 與 Validator |
+
+---
+
 ## 目錄
 
 1. [Vera Rubin 平台架構總覽](#1-vera-rubin-平台架構總覽)
